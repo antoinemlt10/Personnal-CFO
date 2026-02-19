@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  }
+}
+
+/* Format hybride pour les réponses de l'agent CFO */
+@layer components {
+  .markdown-content p + p {
+    margin-top: 0.75rem; /* 12px entre paragraphes pour séparer les sections */
+  }
+}
+
+/* Dark mode scrollbars */
+.dark .chat-container::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+.dark .chat-container::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Scrollbar custom pour le chat */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Header: Force position, z-index et opacité complète */
+header,
+.header-fixed,
+[role="banner"] {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  z-index: 10000 !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-image: none !important;
+}
+
+/* Header: Background opaque - utilise la même variable CSS que le résumé financier */
+header,
+.header-fixed,
+[role="banner"] {
+  background-color: hsl(var(--card)) !important; /* Même couleur que DashboardSummary */
+}
+
+/* On mobile, header takes full width */
+@media (max-width: 767px) {
+  header,
+  .header-fixed,
+  [role="banner"] {
+    left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Ensure main content stays below header */
+main,
+[role="main"] {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* ============================================
+   TOP BAR BUTTONS - Enhanced visibility & feedback
+   ============================================ */
+header button,
+header [role="button"],
+header .header-button {
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Hover state - Light mode */
+header button:hover,
+header [role="button"]:hover,
+header .header-button:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Hover state - Dark mode */
+.dark header button:hover,
+.dark header [role="button"]:hover,
+.dark header .header-button:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Focus state - Accessible keyboard navigation */
+header button:focus-visible,
+header [role="button"]:focus-visible,
+header .header-button:focus-visible {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 2px !important;
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+.dark header button:focus-visible,
+.dark header [role="button"]:focus-visible,
+.dark header .header-button:focus-visible {
+  outline: 2px solid #60a5fa !important;
+  background-color: rgba(96, 165, 250, 0.15) !important;
+}
+
+/* Active state */
+header button:active,
+header [role="button"]:active,
+header .header-button:active {
+  background-color: rgba(0, 0, 0, 0.12) !important;
+  transform: scale(0.98) !important;
+}
+
+.dark header button:active,
+.dark header [role="button"]:active,
+.dark header .header-button:active {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ============================================
+   USER DROPDOWN BUTTON - Enhanced visibility
+   ============================================ */
+.user-dropdown-button {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+}
+
+.user-dropdown-button:hover {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(59, 130, 246, 0.4) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2) !important;
+}
+
+.dark .user-dropdown-button {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.dark .user-dropdown-button:hover {
+  background-color: rgba(59, 130, 246, 0.25) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.user-dropdown-button:focus-visible {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 2px !important;
+  background-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.dark .user-dropdown-button:focus-visible {
+  outline: 2px solid #60a5fa !important;
+  background-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+/* ============================================
+   FIX URGENT: Texte Notifications/Alertes - Force Opacité 1 + Noir en Light Mode
+   ============================================ */
+/* Force opacité 1 et background blanc opaque pour les panneaux */
+div[class*="absolute"][class*="right-0"][class*="mt-2"]:not(.dark),
+div[class*="absolute"][class*="right-0"][class*="top-full"]:not(.dark),
+.bg-card.rounded-xl.shadow-lg:not(.dark),
+.bg-card.rounded-xl.shadow-xl:not(.dark) {
+  opacity: 1 !important;
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Force opacité 1 sur tous les enfants */
+div[class*="absolute"][class*="right-0"][class*="mt-2"]:not(.dark) *,
+div[class*="absolute"][class*="right-0"][class*="top-full"]:not(.dark) *,
+.bg-card.rounded-xl.shadow-lg:not(.dark) *,
+.bg-card.rounded-xl.shadow-xl:not(.dark) * {
+  opacity: 1 !important;
+}
+
+/* Force texte NOIR pour tous les éléments texte en light mode */
+div[class*="absolute"][class*="right-0"][class*="mt-2"]:not(.dark) p,
+div[class*="absolute"][class*="right-0"][class*="top-full"]:not(.dark) p,
+div[class*="absolute"][class*="right-0"][class*="mt-2"]:not(.dark) h3,
+div[class*="absolute"][class*="right-0"][class*="top-full"]:not(.dark) h3,
+.bg-card.rounded-xl.shadow-lg:not(.dark) p,
+.bg-card.rounded-xl.shadow-xl:not(.dark) p,
+.bg-card.rounded-xl.shadow-lg:not(.dark) h3,
+.bg-card.rounded-xl.shadow-xl:not(.dark) h3 {
+  color: #000000 !important; /* Noir pur */
+  opacity: 1 !important;
+}
+
+/* Force texte gris foncé pour les spans (sauf couleurs spéciales) */
+div[class*="absolute"][class*="right-0"][class*="mt-2"]:not(.dark) span:not([class*="text-red"]):not([class*="text-blue"]):not([class*="text-amber"]):not([class*="text-green"]):not([class*="text-yellow"]):not([class*="text-primary"]):not([class*="text-white"]):not([class*="bg-"]):not([class*="w-"]):not([class*="h-"]),
+div[class*="absolute"][class*="right-0"][class*="top-full"]:not(.dark) span:not([class*="text-red"]):not([class*="text-blue"]):not([class*="text-amber"]):not([class*="text-green"]):not([class*="text-yellow"]):not([class*="text-primary"]):not([class*="text-white"]):not([class*="bg-"]):not([class*="w-"]):not([class*="h-"]),
+.bg-card.rounded-xl.shadow-lg:not(.dark) span:not([class*="text-red"]):not([class*="text-blue"]):not([class*="text-amber"]):not([class*="text-green"]):not([class*="text-yellow"]):not([class*="text-primary"]):not([class*="text-white"]):not([class*="bg-"]):not([class*="w-"]):not([class*="h-"]) {
+  color: #1f2937 !important; /* gray-800 - gris très foncé */
+  opacity: 1 !important;
+}
+
+/* Dark mode - garde le texte clair et opacité 1 */
+.dark div[class*="absolute"][class*="right-0"][class*="mt-2"],
+.dark div[class*="absolute"][class*="right-0"][class*="top-full"],
+.dark .bg-card.rounded-xl.shadow-lg,
+.dark .bg-card.rounded-xl.shadow-xl {
+  opacity: 1 !important;
+}
+
+.dark div[class*="absolute"][class*="right-0"][class*="mt-2"] p,
+.dark div[class*="absolute"][class*="right-0"][class*="top-full"] p,
+.dark div[class*="absolute"][class*="right-0"][class*="mt-2"] h3,
+.dark div[class*="absolute"][class*="right-0"][class*="top-full"] h3,
+.dark .bg-card.rounded-xl.shadow-lg p,
+.dark .bg-card.rounded-xl.shadow-xl p,
+.dark .bg-card.rounded-xl.shadow-lg h3,
+.dark .bg-card.rounded-xl.shadow-xl h3 {
+  color: #f3f4f6 !important; /* gray-100 - texte clair en dark mode */
+  opacity: 1 !important;
+}
+
+.dark div[class*="absolute"][class*="right-0"][class*="mt-2"] span:not([class*="text-red"]):not([class*="text-blue"]):not([class*="text-amber"]):not([class*="text-green"]):not([class*="text-yellow"]):not([class*="text-primary"]):not([class*="text-white"]):not([class*="bg-"]):not([class*="w-"]):not([class*="h-"]),
+.dark div[class*="absolute"][class*="right-0"][class*="top-full"] span:not([class*="text-red"]):not([class*="text-blue"]):not([class*="text-amber"]):not([class*="text-green"]):not([class*="text-yellow"]):not([class*="text-primary"]):not([class*="text-white"]):not([class*="bg-"]):not([class*="w-"]):not([class*="h-"]),
+.dark .bg-card.rounded-xl.shadow-lg span:not([class*="text-red"]):not([class*="text-blue"]):not([class*="text-amber"]):not([class*="text-green"]):not([class*="text-yellow"]):not([class*="text-primary"]):not([class*="text-white"]):not([class*="bg-"]):not([class*="w-"]):not([class*="h-"]),
+.dark .bg-card.rounded-xl.shadow-xl span:not([class*="text-red"]):not([class*="text-blue"]):not([class*="text-amber"]):not([class*="text-green"]):not([class*="text-yellow"]):not([class*="text-primary"]):not([class*="text-white"]):not([class*="bg-"]):not([class*="w-"]):not([class*="h-"]) {
+  color: #e5e7eb !important; /* gray-200 - texte clair en dark mode */
+  opacity: 1 !important;
+}
+
