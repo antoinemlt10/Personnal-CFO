@@ -16,6 +16,7 @@ dist/
 # IDE
 .vscode/
 .idea/
+.claude/
 
 # OS
 .DS_Store
@@ -29,3 +30,6 @@ npm-debug.log*
 
 # Prisma
 **/prisma/migrations/
+
+# Local instructions only
+CLEAN_REPO.md
